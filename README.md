@@ -9,7 +9,7 @@ Performance comparison of Django's main interactive frameworks. This project imp
 | **Transport** | WebSocket | HTTP | AJAX | AJAX | WebSocket | WebSocket |
 | **Update Type** | Real-time | Full reload | Partial | Reactive | Real-time | Real-time (VDOM patches) |
 | **Multi-user** | ✅ Broadcast | ❌ | ❌ | ❌ | ✅ Broadcast | ✅ Broadcast |
-| **Infrastructure** | Redis + Channels | Django only | Django only | Django only | Redis + Channels | Redis + Channels + Rust |
+| **Infrastructure** | django-asgi-realtime + Redis | Django only | Django only | Django only | Redis + Channels | Redis + Channels + Rust |
 
 ## Results Summary and Performance Conclusions
 
@@ -37,12 +37,13 @@ Access at `http://localhost:8000/` - Navigation bar switches between implementat
 
 ## Dependencies
 
-- **[django-liveview](https://django-liveview.andros.dev/)** - WebSocket reactive framework
+- **[django-liveview](https://django-liveview.andros.dev/)** - WebSocket reactive framework, on its django-asgi-realtime transport
+- **[django-asgi-realtime](https://pypi.org/project/django-asgi-realtime/)** - WebSockets built into Django, serves Django LiveView (Redis as pub/sub)
 - **[django-htmx](https://django-htmx.readthedocs.io/)** `==1.22.0` - HTMX middleware for Django
 - **[django-unicorn](https://www.django-unicorn.com/)** `==0.62.0` - Reactive components
 - **[django-reactor](https://github.com/edelvalle/reactor)** `==5.3.0b0` - Phoenix LiveView for Django
 - **[djust](https://djust.org/)** `==0.4.2` - Rust-powered Phoenix LiveView-style framework for Django
-- **[Django Channels](https://channels.readthedocs.io/)** + **[Redis](https://redis.io/)** - WebSocket infrastructure
+- **[Django Channels](https://channels.readthedocs.io/)** + **[Redis](https://redis.io/)** - WebSocket infrastructure for Reactor and djust, as a fallback of django-asgi-realtime in `config/asgi.py`
 - **[Uvicorn](https://www.uvicorn.org/)** - ASGI server
 
 ## Technology Documentation

@@ -93,7 +93,7 @@ def bar_chart(data, title, value_fn, label_fn, yaxis_title, output):
 def response_time_chart(data):
 	bar_chart(
 		data,
-		title='Create Alert - Average Response Time',
+		title='Average Response Time',
 		value_fn=lambda rows: mean(r['duration_ms'] for r in rows),
 		label_fn=lambda v: f'{v:.2f} ms',
 		yaxis_title='Duration (ms)',

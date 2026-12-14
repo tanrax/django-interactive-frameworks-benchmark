@@ -10,6 +10,7 @@ DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '*').split(',')
 
 INSTALLED_APPS = [
+    'django_asgi_realtime',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -110,3 +111,13 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Django LiveView on django-asgi-realtime, with Redis as pub/sub (like the
+# Channels layer the other WebSocket frameworks use)
+LIVEVIEW_TRANSPORT = "realtime"
+PUBSUB = {
+    "default": {
+        "BACKEND": "django_asgi_realtime.pubsub.backends.redis.RedisPubSub",
+        "LOCATION": f"redis://{os.environ.get('REDIS_HOST', 'redis')}:6379/1",
+    }
+}
